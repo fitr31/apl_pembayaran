@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pembayaran App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Onboarding Screen -->
+    <div id="onboarding-screen" class="screen active">
+        <div class="header">
+            <div class="logo-left">Pembayaran App</div>
+            <div class="logo-right">
+                <div class="code-icon">&lt;/&gt;</div>
+            </div>
+        </div>
+        
+        <div class="illustration">
+            <div class="building-illustration">
+                <div class="building">
+                    <div class="building-body"></div>
+                    <div class="building-windows"></div>
+                    <div class="building-entrance"></div>
+                </div>
+                <div class="trees">
+                    <div class="tree tree-1"></div>
+                    <div class="tree tree-2"></div>
+                    <div class="palm-tree"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h1 class="title">Manage Your Boarding School Bills</h1>
+            <p class="description">Easily track and pay your boarding school fees with our app. Stay updated on payment schedules and manage your account effortlessly.</p>
+            <button class="btn-primary" onclick="showScreen('login-screen')">Get Started</button>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="header">
+            <div class="logo-left">Pembayaran App</div>
+            <div class="logo-right">
+                <div class="code-icon">&lt;/&gt;</div>
+            </div>
+        </div>
+        
+        <div class="illustration">
+            <div class="building-illustration night">
+                <div class="building">
+                    <div class="building-body"></div>
+                    <div class="building-windows"></div>
+                    <div class="building-entrance"></div>
+                    <div class="minaret"></div>
+                </div>
+                <div class="night-sky">
+                    <div class="moon"></div>
+                    <div class="stars">
+                        <div class="star star-1"></div>
+                        <div class="star star-2"></div>
+                        <div class="star star-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h1 class="title">Selamat Datang</h1>
+            
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Nama</label>
+                    <input type="text" id="nama-input" name="nama" placeholder="Masukkan nama lengkap" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Kelas</label>
+                    <select id="kelas-input" name="kelas" class="input-field" required>
+                        <option value="">Pilih Kelas</option>
+                        <optgroup label="Kelas Umum">
+                            <option value="Kelas 1">Kelas 1</option>
+                            <option value="Kelas 2">Kelas 2</option>
+                            <option value="Kelas 3">Kelas 3</option>
+                            <option value="Kelas 4">Kelas 4</option>
+                            <option value="Kelas 5">Kelas 5</option>
+                            <option value="Kelas 6">Kelas 6</option>
+                        </optgroup>
+                        <optgroup label="Jurumiyah">
+                            <option value="Jurumiyah 1">Jurumiyah 1</option>
+                            <option value="Jurumiyah 2">Jurumiyah 2</option>
+                        </optgroup>
+                        <optgroup label="Imrithi">
+                            <option value="Imrithi">Imrithi</option>
+                        </optgroup>
+                        <optgroup label="Alfiyah">
+                            <option value="Alfiyah 1">Alfiyah 1</option>
+                            <option value="Alfiyah 2">Alfiyah 2</option>
+                            <option value="Alfiyah 3">Alfiyah 3</option>
+                            <option value="Alfiyah 4">Alfiyah 4</option>
+                            <option value="Alfiyah 5">Alfiyah 5</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Nomor HP</label>
+                    <input type="tel" id="nomor-hp-input" name="nomorHP" placeholder="Nomor HP" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>PIN</label>
+                    <input type="password" id="pin-input" name="pin" placeholder="PIN" class="input-field" minlength="4" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <button class="btn-secondary" onclick="showScreen('gmail-login-screen')">Login pakai Gmail</button>
+            <button class="btn-secondary" onclick="showScreen('facebook-login-screen')">Login pakai Facebook</button>
+            
+            <p class="footer-text">Don't have an account? <a href="#" onclick="showScreen('signup-screen')" class="signup-link">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Screen -->
+    <div id="signup-screen" class="screen">
+        <div class="header">
+            <div class="logo-left">Pembayaran App</div>
+            <div class="logo-right">
+                <div class="code-icon">&lt;/&gt;</div>
+            </div>
+        </div>
+        
+        <div class="illustration">
+            <div class="building-illustration">
+                <div class="building">
+                    <div class="building-body"></div>
+                    <div class="building-windows"></div>
+                    <div class="building-entrance"></div>
+                </div>
+                <div class="trees">
+                    <div class="tree tree-1"></div>
+                    <div class="tree tree-2"></div>
+                    <div class="palm-tree"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h1 class="title">Daftar Akun Baru</h1>
+            <p class="description">Buat akun baru untuk mengakses layanan pembayaran boarding school</p>
+            
+            <form id="signup-form" onsubmit="handleSignup(event)">
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="signup-nama" name="nama" placeholder="Masukkan nama lengkap" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="Masukkan email" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Kelas</label>
+                    <select id="signup-kelas" name="kelas" class="input-field" required>
+                        <option value="">Pilih Kelas</option>
+                        <optgroup label="Kelas Umum">
+                            <option value="Kelas 1">Kelas 1</option>
+                            <option value="Kelas 2">Kelas 2</option>
+                            <option value="Kelas 3">Kelas 3</option>
+                            <option value="Kelas 4">Kelas 4</option>
+                            <option value="Kelas 5">Kelas 5</option>
+                            <option value="Kelas 6">Kelas 6</option>
+                        </optgroup>
+                        <optgroup label="Jurumiyah">
+                            <option value="Jurumiyah 1">Jurumiyah 1</option>
+                            <option value="Jurumiyah 2">Jurumiyah 2</option>
+                        </optgroup>
+                        <optgroup label="Imrithi">
+                            <option value="Imrithi">Imrithi</option>
+                        </optgroup>
+                        <optgroup label="Alfiyah">
+                            <option value="Alfiyah 1">Alfiyah 1</option>
+                            <option value="Alfiyah 2">Alfiyah 2</option>
+                            <option value="Alfiyah 3">Alfiyah 3</option>
+                            <option value="Alfiyah 4">Alfiyah 4</option>
+                            <option value="Alfiyah 5">Alfiyah 5</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Nomor HP</label>
+                    <input type="tel" id="signup-nomor-hp" name="nomorHP" placeholder="Nomor HP" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>PIN</label>
+                    <input type="password" id="signup-pin" name="pin" placeholder="Buat PIN (6 digit)" class="input-field" minlength="6" maxlength="6" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Konfirmasi PIN</label>
+                    <input type="password" id="signup-confirm-pin" name="confirmPin" placeholder="Konfirmasi PIN" class="input-field" minlength="6" maxlength="6" required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree-terms" name="agreeTerms" required>
+                    <label for="agree-terms">Saya setuju dengan <a href="#" class="terms-link">Syarat & Ketentuan</a> dan <a href="#" class="privacy-link">Kebijakan Privasi</a></label>
+                </div>
+                
+                <button type="submit" class="btn-primary">Daftar Sekarang</button>
+            </form>
+            
+            <p class="footer-text">Sudah punya akun? <a href="#" onclick="showScreen('login-screen')" class="login-link">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Gmail Login Screen -->
+    <div id="gmail-login-screen" class="screen">
+        <div class="header">
+            <div class="logo-left">Pembayaran App</div>
+            <div class="logo-right">
+                <div class="code-icon">&lt;/&gt;</div>
+            </div>
+        </div>
+        
+        <div class="illustration">
+            <div class="gmail-illustration">
+                <div class="gmail-logo">
+                    <i class="fab fa-google"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h1 class="title">Login dengan Gmail</h1>
+            <p class="description">Masuk menggunakan akun Google Anda</p>
+            
+            <form id="gmail-form" onsubmit="handleGmailLogin(event)">
+                <div class="input-group">
+                    <label>Email Gmail</label>
+                    <input type="email" id="gmail-email" name="email" placeholder="Masukkan email Gmail" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="gmail-password" name="password" placeholder="Masukkan password" class="input-field" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Login dengan Gmail</button>
+            </form>
+            
+            <button class="btn-back" onclick="showScreen('login-screen')">Kembali</button>
+        </div>
+    </div>
+
+    <!-- Facebook Login Screen -->
+    <div id="facebook-login-screen" class="screen">
+        <div class="header">
+            <div class="logo-left">Pembayaran App</div>
+            <div class="logo-right">
+                <div class="code-icon">&lt;/&gt;</div>
+            </div>
+        </div>
+        
+        <div class="illustration">
+            <div class="facebook-illustration">
+                <div class="facebook-logo">
+                    <i class="fab fa-facebook"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h1 class="title">Login dengan Facebook</h1>
+            <p class="description">Masuk menggunakan akun Facebook Anda</p>
+            
+            <form id="facebook-form" onsubmit="handleFacebookLogin(event)">
+                <div class="input-group">
+                    <label>Email/Telepon</label>
+                    <input type="text" id="fb-email" name="email" placeholder="Masukkan email atau nomor telepon" class="input-field" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="fb-password" name="password" placeholder="Masukkan password" class="input-field" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Login dengan Facebook</button>
+            </form>
+            
+            <button class="btn-back" onclick="showScreen('login-screen')">Kembali</button>
+        </div>
+    </div>
+
+    <!-- Beranda Screen -->
+    <div id="beranda-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1 class="welcome-title">Selamat Datang!</h1>
+                <p class="welcome-subtitle">Kelola pembayaran boarding school Anda</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="quick-actions">
+                <div class="action-card" onclick="showScreen('payment-method-screen')">
+                    <div class="action-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="action-text">
+                        <h3>Pilih Metode Pembayaran</h3>
+                        <p>Transfer bank, virtual account, atau tunai</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="action-card" onclick="showScreen('bill-detail-screen')">
+                    <div class="action-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="action-text">
+                        <h3>Lihat Detail Tagihan</h3>
+                        <p>Rincian biaya dan total tagihan</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <h3>Aktivitas Terbaru</h3>
+                <div id="recent-activity-list">
+                    <!-- Data aktivitas terbaru akan di-generate secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Riwayat Screen -->
+    <div id="riwayat-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1 class="welcome-title">Riwayat Pembayaran</h1>
+                <p class="welcome-subtitle">Semua transaksi pembayaran Anda</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="history-list">
+                <!-- Data riwayat akan di-generate secara dinamis oleh JavaScript -->
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profil Screen -->
+    <div id="profil-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1 class="welcome-title">Profil Saya</h1>
+                <p class="welcome-subtitle">Informasi akun dan pengaturan</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h3 id="profile-nama">Nama Siswa</h3>
+                    <p id="profile-kelas">Kelas XII IPA</p>
+                    <p id="profile-nomor-hp">No. HP: 08123456789</p>
+                </div>
+                <button class="edit-profile-btn" onclick="editProfile()">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+            
+            <div class="profile-menu">
+                <div class="menu-item" onclick="showScreen('payment-method-screen')">
+                    <div class="menu-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Metode Pembayaran</h4>
+                        <p>Kelola cara pembayaran Anda</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showScreen('bill-detail-screen')">
+                    <div class="menu-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Detail Tagihan</h4>
+                        <p>Lihat rincian biaya</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showScreen('security-screen')">
+                    <div class="menu-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Keamanan</h4>
+                        <p>Ubah PIN dan keamanan</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" onclick="logout()">
+                    <div class="menu-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Keluar</h4>
+                        <p>Logout dari aplikasi</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Screen -->
+    <div id="security-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('profil-screen')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="welcome-title">Keamanan & Sandi</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="security-section">
+                <h3>Ubah PIN</h3>
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="security-info">
+                        <h4>PIN Saat Ini</h4>
+                        <p>PIN Anda saat ini: <span class="pin-display">••••</span></p>
+                    </div>
+                    <button class="change-pin-btn" onclick="showChangePinForm()">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="security-section">
+                <h3>Pengaturan Keamanan</h3>
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="security-info">
+                        <h4>Verifikasi 2 Langkah</h4>
+                        <p>Tambahkan lapisan keamanan ekstra</p>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="two-factor-toggle">
+                        <label for="two-factor-toggle"></label>
+                    </div>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div class="security-info">
+                        <h4>Biometrik</h4>
+                        <p>Login dengan sidik jari atau wajah</p>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="biometric-toggle">
+                        <label for="biometric-toggle"></label>
+                    </div>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="security-info">
+                        <h4>Auto-Lock</h4>
+                        <p>Kunci otomatis setelah 5 menit tidak aktif</p>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="autolock-toggle" checked>
+                        <label for="autolock-toggle"></label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="security-section">
+                <h3>Riwayat Keamanan</h3>
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="security-info">
+                        <h4>Login Terakhir</h4>
+                        <p>Hari ini, 14:30 dari perangkat ini</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change PIN Screen -->
+    <div id="change-pin-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('security-screen')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="welcome-title">Ubah PIN</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="pin-form">
+                <div class="pin-instructions">
+                    <div class="pin-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Buat PIN Baru</h3>
+                    <p>PIN harus terdiri dari 6 digit angka untuk keamanan maksimal</p>
+                </div>
+                
+                <form id="change-pin-form" onsubmit="handleChangePin(event)">
+                    <div class="input-group">
+                        <label>PIN Saat Ini</label>
+                        <input type="password" id="current-pin" name="currentPin" placeholder="Masukkan PIN saat ini" class="input-field" maxlength="6" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>PIN Baru</label>
+                        <input type="password" id="new-pin" name="newPin" placeholder="Masukkan PIN baru (6 digit)" class="input-field" maxlength="6" minlength="6" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Konfirmasi PIN Baru</label>
+                        <input type="password" id="confirm-pin" name="confirmPin" placeholder="Konfirmasi PIN baru" class="input-field" maxlength="6" minlength="6" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Ubah PIN</button>
+                </form>
+                
+                <div class="pin-tips">
+                    <h4>Tips Keamanan PIN:</h4>
+                    <ul>
+                        <li>Jangan gunakan tanggal lahir atau angka berurutan</li>
+                        <li>Jangan bagikan PIN dengan siapapun</li>
+                        <li>Ganti PIN secara berkala</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Method Screen -->
+    <div id="payment-method-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('beranda-screen')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="welcome-title">Pilih Metode Pembayaran</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="payment-section">
+                <h3>Transfer Bank</h3>
+                <div class="payment-item bca" onclick="selectPaymentMethod('Transfer BCA')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="bank-logo">BCA</div>
+                    <div class="payment-info">
+                        <div class="payment-title">Transfer BCA</div>
+                        <div class="payment-subtitle">Bank Central Asia</div>
+                    </div>
+                </div>
+                <div class="payment-item bni" onclick="selectPaymentMethod('Transfer BNI')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="bank-logo">BNI</div>
+                    <div class="payment-info">
+                        <div class="payment-title">Transfer BNI</div>
+                        <div class="payment-subtitle">Bank Negara Indonesia</div>
+                    </div>
+                </div>
+                <div class="payment-item mandiri" onclick="selectPaymentMethod('Transfer Mandiri')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="bank-logo">MANDIRI</div>
+                    <div class="payment-info">
+                        <div class="payment-title">Transfer Mandiri</div>
+                        <div class="payment-subtitle">Bank Mandiri</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-section">
+                <h3>Virtual Account</h3>
+                <div class="payment-item bca" onclick="selectPaymentMethod('Virtual Account BCA')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="bank-logo">BCA</div>
+                    <div class="payment-info">
+                        <div class="payment-title">Virtual Account BCA</div>
+                        <div class="payment-subtitle">Bank Central Asia</div>
+                    </div>
+                </div>
+                <div class="payment-item bni" onclick="selectPaymentMethod('Virtual Account BNI')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="bank-logo">BNI</div>
+                    <div class="payment-info">
+                        <div class="payment-title">Virtual Account BNI</div>
+                        <div class="payment-subtitle">Bank Negara Indonesia</div>
+                    </div>
+                </div>
+                <div class="payment-item mandiri" onclick="selectPaymentMethod('Virtual Account Mandiri')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="bank-logo">MANDIRI</div>
+                    <div class="payment-info">
+                        <div class="payment-title">Virtual Account Mandiri</div>
+                        <div class="payment-subtitle">Bank Mandiri</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-section">
+                <h3>Pembayaran Tunai</h3>
+                <div class="payment-item cash" onclick="selectPaymentMethod('Bayar Tunai ke Petugas')">
+                    <i class="fas fa-chevron-right payment-arrow"></i>
+                    <div class="cash-icon">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <div class="payment-info">
+                        <div class="payment-title">Bayar Tunai ke Petugas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Confirmation Screen -->
+    <div id="payment-confirmation-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('payment-method-screen')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="welcome-title">Konfirmasi Pembayaran</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="payment-summary">
+                <div class="payment-method-display">
+                    <div class="method-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="method-info">
+                        <h3 id="selected-method">Metode Pembayaran</h3>
+                        <p id="method-details">Detail metode</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bill-summary">
+                <div class="bill-total-card">
+                    <h3>Total Tagihan</h3>
+                    <div class="total-amount">Rp 1.000.000</div>
+                    <p>Jatuh tempo: 31 Januari 2026</p>
+                </div>
+            </div>
+            
+            <div class="bill-section">
+                <h3>Rincian Biaya</h3>
+                <div class="bill-item">
+                    <div class="bill-info">
+                        <div class="bill-title">Biaya Pendidikan</div>
+                        <div class="bill-subtitle">SPP</div>
+                    </div>
+                    <div class="bill-amount">Rp 500.000</div>
+                </div>
+                <div class="bill-item">
+                    <div class="bill-info">
+                        <div class="bill-title">Biaya Makan</div>
+                        <div class="bill-subtitle">Uang Makan</div>
+                    </div>
+                    <div class="bill-amount">Rp 300.000</div>
+                </div>
+                <div class="bill-item">
+                    <div class="bill-info">
+                        <div class="bill-title">Biaya Perlengkapan</div>
+                        <div class="bill-subtitle">Perlengkapan</div>
+                    </div>
+                    <div class="bill-amount">Rp 200.000</div>
+                </div>
+            </div>
+            
+            <div class="payment-actions">
+                <button class="btn-primary full-width" onclick="processPayment()">Bayar Sekarang</button>
+                <button class="btn-secondary" onclick="showScreen('payment-method-screen')">Ubah Metode</button>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Screen -->
+    <div id="payment-success-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1 class="welcome-title">Pembayaran Berhasil!</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="success-illustration">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Pembayaran Telah Diproses</h2>
+                <p>Terima kasih telah melakukan pembayaran</p>
+            </div>
+            
+            <div class="payment-details">
+                <div class="detail-item">
+                    <span class="detail-label">Nomor Transaksi:</span>
+                    <span class="detail-value" id="transaction-id">TRX-001</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Metode Pembayaran:</span>
+                    <span class="detail-value" id="success-method">Transfer BCA</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Total Pembayaran:</span>
+                    <span class="detail-value">Rp 1.000.000</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Tanggal Pembayaran:</span>
+                    <span class="detail-value" id="payment-date">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Waktu Pembayaran:</span>
+                    <span class="detail-value" id="payment-time">-</span>
+                </div>
+            </div>
+            
+            <div class="success-actions">
+                <button class="btn-primary full-width" onclick="viewPaymentHistory()">Lihat Riwayat</button>
+                <button class="btn-secondary" onclick="showScreen('beranda-screen')">Kembali ke Beranda</button>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Detail Screen -->
+    <div id="bill-detail-screen" class="screen screen-with-status-bar">
+        <div class="mobile-header">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('beranda-screen')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="welcome-title">Detail Tagihan</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="bill-summary">
+                <div class="bill-total-card">
+                    <h3>Total Tagihan</h3>
+                    <div class="total-amount">Rp 1.000.000</div>
+                    <p>Jatuh tempo: 31 Januari 2024</p>
+                </div>
+            </div>
+            
+            <div class="bill-section">
+                <h3>Rincian Biaya</h3>
+                <div class="bill-item">
+                    <div class="bill-info">
+                        <div class="bill-title">Biaya Pendidikan</div>
+                        <div class="bill-subtitle">SPP</div>
+                    </div>
+                    <div class="bill-amount">Rp 500.000</div>
+                </div>
+                <div class="bill-item">
+                    <div class="bill-info">
+                        <div class="bill-title">Biaya Makan</div>
+                        <div class="bill-subtitle">Uang Makan</div>
+                    </div>
+                    <div class="bill-amount">Rp 300.000</div>
+                </div>
+                <div class="bill-item">
+                    <div class="bill-info">
+                        <div class="bill-title">Biaya Perlengkapan</div>
+                        <div class="bill-subtitle">Perlengkapan</div>
+                    </div>
+                    <div class="bill-amount">Rp 200.000</div>
+                </div>
+            </div>
+            
+            <button class="btn-primary full-width" onclick="showScreen('payment-method-screen')">Bayar Sekarang</button>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('beranda-screen')">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('riwayat-screen')">
+                <i class="fas fa-clock"></i>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('profil-screen')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
